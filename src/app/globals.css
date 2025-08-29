@@ -1,26 +1,229 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Coffee Shop Color Palette - Updated */
+  --background: #fefefe;
+  --foreground: #1a1a1a;
+  
+  /* Primary Coffee Colors - New Palette */
+  --coffee-50: #fef7f0;
+  --coffee-100: #fdecd8;
+  --coffee-200: #fbd5b0;
+  --coffee-300: #f7b87a;
+  --coffee-400: #f3943d;
+  --coffee-500: #FFB22C;  /* Bright Orange */
+  --coffee-600: #e25f0f;
+  --coffee-700: #bc4a0f;
+  --coffee-800: #854836;  /* Reddish Brown */
+  --coffee-900: #783214;
+  
+  /* Your Specific Coffee Color */
+  --coffee-primary: #d9902f;
+  --coffee-primary-dark: #c17a1f;
+  --coffee-primary-light: #e6a94a;
+  
+  /* Warm Neutral Colors - Updated */
+  --warm-50: #F7F7F7;   /* Light Gray */
+  --warm-100: #f5f5f4;
+  --warm-200: #e7e5e4;
+  --warm-300: #d6d3d1;
+  --warm-400: #a8a29e;
+  --warm-500: #78716c;
+  --warm-600: #57534e;
+  --warm-700: #44403c;
+  --warm-800: #292524;
+  --warm-900: #000000;   /* Black */
+  
+  /* Accent Colors */
+  --cream-50: #fefcf8;
+  --cream-100: #fdf8f0;
+  --cream-200: #faf0d8;
+  --cream-300: #f5e4b8;
+  --cream-400: #eed28f;
+  --cream-500: #e6c065;
+  
+  --mint-50: #f0fdf4;
+  --mint-100: #dcfce7;
+  --mint-200: #bbf7d0;
+  --mint-300: #86efac;
+  --mint-400: #4ade80;
+  --mint-500: #22c55e;
+  
+  /* Semantic Colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    
+    /* Dark mode adjustments for coffee colors */
+    --coffee-50: #1c1917;
+    --coffee-100: #292524;
+    --coffee-200: #44403c;
+    --coffee-300: #57534e;
+    --coffee-400: #78716c;
+    --coffee-500: #FFB22C;  /* Keep bright orange in dark mode */
+    --coffee-600: #d6d3d1;
+    --coffee-700: #e7e5e4;
+    --coffee-800: #854836;  /* Keep reddish brown in dark mode */
+    --coffee-900: #fafaf9;
+    
+    /* Keep your specific coffee color in dark mode */
+    --coffee-primary: #d9902f;
+    --coffee-primary-dark: #c17a1f;
+    --coffee-primary-light: #e6a94a;
   }
 }
 
+/* Base Styles */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+}
+
+/* Responsive Typography */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1025px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--warm-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--coffee-primary);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coffee-primary-dark);
+}
+
+/* Focus Styles */
+*:focus {
+  outline: 2px solid var(--coffee-primary);
+  outline-offset: 2px;
+}
+
+/* Selection Styles */
+::selection {
+  background: var(--coffee-200);
+  color: var(--coffee-900);
+}
+
+/* Smooth Transitions */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Coffee Shop Specific Styles */
+.coffee-gradient {
+  background: linear-gradient(135deg, var(--coffee-primary) 0%, var(--coffee-primary-light) 50%, var(--coffee-primary) 100%);
+}
+
+.coffee-text-gradient {
+  background: linear-gradient(135deg, var(--coffee-primary) 0%, var(--coffee-primary-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive Utilities */
+@layer utilities {
+  /* Ensure images don't overflow on small screens */
+  .img-responsive {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Better touch targets on mobile */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Prevent text from being too small on mobile */
+  .text-mobile-safe {
+    font-size: clamp(14px, 4vw, 16px);
+  }
+  
+  /* Responsive spacing */
+  .section-padding {
+    padding: clamp(2rem, 5vw, 5rem) 0;
+  }
+  
+  /* Responsive container padding */
+  .container-padding {
+    padding-left: clamp(1rem, 4vw, 2rem);
+    padding-right: clamp(1rem, 4vw, 2rem);
+  }
+}
+
+/* Mobile-first responsive improvements */
+@media (max-width: 640px) {
+  /* Ensure buttons are large enough for touch */
+  button, .btn {
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+  }
+  
+  /* Improve spacing on mobile */
+  .mobile-spacing {
+    margin: 1rem 0;
+  }
+  
+  /* Stack elements vertically on mobile */
+  .mobile-stack {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* Tablet responsive improvements */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .tablet-center {
+    text-align: center;
+  }
+  
+  .tablet-stack {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+/* Desktop enhancements */
+@media (min-width: 1025px) {
+  .desktop-hover:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+  }
 }
